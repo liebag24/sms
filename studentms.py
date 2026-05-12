@@ -1,4 +1,26 @@
 from tkinter import *
+from tkinter import messagebox
+# LOGIN FUNCTION
+
+
+def login():
+    uname = entry_login_uname.get()
+    password = entry_login_pass.get()
+
+    if uname == "" or password == "":
+        messagebox.showerror("Error", "All fields are required.")
+        return
+
+    with open("users.txt", "r") as file:
+        for line in file:
+            stored_uname = line.strip().split(", ")[0]
+            stored_pass = line.strip().split(", ")[2]
+            if uname == stored_uname and password == stored_pass:
+                messagebox.showinfo("Success", "Login Successful!")
+                # open_home_win(uname)
+                return
+        messagebox.showerror("Error", "Invalid Username or Password.")
+
 
 # MAIN PROGRAM (Login Form)
 root = Tk()
@@ -20,7 +42,7 @@ entry_login_pass.pack()
 # entry_login_pass.configure
 
 Button(root, text="Login", width=15, bg="green",
-       fg="white", command="").pack(pady=10)
+       fg="white", command=login).pack(pady=10)
 Button(root, text="Register", width=15,
        bg="blue", fg="white", command="").pack()
 
